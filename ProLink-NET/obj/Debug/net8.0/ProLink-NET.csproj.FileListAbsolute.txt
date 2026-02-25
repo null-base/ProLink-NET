@@ -1,0 +1,14 @@
+U:\ProLink-NET\ProLink-NET\obj\Debug\net8.0\ProLink-NET.GeneratedMSBuildEditorConfig.editorconfig
+U:\ProLink-NET\ProLink-NET\obj\Debug\net8.0\ProLink-NET.AssemblyInfoInputs.cache
+U:\ProLink-NET\ProLink-NET\obj\Debug\net8.0\ProLink-NET.AssemblyInfo.cs
+U:\ProLink-NET\ProLink-NET\obj\Debug\net8.0\ProLink-NET.csproj.CoreCompileInputs.cache
+U:\ProLink-NET\ProLink-NET\bin\Debug\net8.0\ProLink-NET.exe
+U:\ProLink-NET\ProLink-NET\bin\Debug\net8.0\ProLink-NET.deps.json
+U:\ProLink-NET\ProLink-NET\bin\Debug\net8.0\ProLink-NET.runtimeconfig.json
+U:\ProLink-NET\ProLink-NET\bin\Debug\net8.0\ProLink-NET.dll
+U:\ProLink-NET\ProLink-NET\bin\Debug\net8.0\ProLink-NET.pdb
+U:\ProLink-NET\ProLink-NET\obj\Debug\net8.0\ProLink-NET.dll
+U:\ProLink-NET\ProLink-NET\obj\Debug\net8.0\refint\ProLink-NET.dll
+U:\ProLink-NET\ProLink-NET\obj\Debug\net8.0\ProLink-NET.pdb
+U:\ProLink-NET\ProLink-NET\obj\Debug\net8.0\ProLink-NET.genruntimeconfig.cache
+U:\ProLink-NET\ProLink-NET\obj\Debug\net8.0\ref\ProLink-NET.dll
