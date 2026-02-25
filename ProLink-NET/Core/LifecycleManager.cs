@@ -41,11 +41,11 @@ public class LifecycleManager : IDisposable, IAsyncDisposable
     /// </summary>
     /// <param name="deviceName">VirtualCdj のデバイス名</param>
     /// <param name="deviceNumber">VirtualCdj のデバイス番号 (0 = 自動)</param>
-    public LifecycleManager(string deviceName = "ProLink-NET", byte deviceNumber = 0)
+    public LifecycleManager(string? deviceName = null, byte deviceNumber = 0)
     {
         DeviceFinder = new DeviceFinder();
         BeatFinder = new BeatFinder();
-        VirtualCdj = new VirtualCdj(deviceName, deviceNumber);
+        VirtualCdj = new VirtualCdj(deviceName ?? "ProLink-NET", deviceNumber);
         MasterFinder = new MasterFinder(VirtualCdj, BeatFinder);
         OnAirFinder = new OnAirFinder(VirtualCdj);
         TimeFinder = new TimeFinder(VirtualCdj, BeatFinder);

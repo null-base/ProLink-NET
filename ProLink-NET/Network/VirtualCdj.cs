@@ -1,7 +1,6 @@
 ﻿using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
-using System.Text;
 using ProLink_NET.Models;
 using ProLink_NET.Util;
 
@@ -73,7 +72,7 @@ public class VirtualCdj : IDisposable
     /// <param name="deviceNumber">デバイス番号 (0 = 自動取得)</param>
     public VirtualCdj(string deviceName = "ProLink-NET", byte deviceNumber = 0)
     {
-        DeviceName = deviceName.Length > 20 ? deviceName[..20] : deviceName;
+        DeviceName = deviceName[..Math.Min(deviceName.Length, 20)];
         DeviceNumber = deviceNumber;
     }
 
@@ -94,7 +93,7 @@ public class VirtualCdj : IDisposable
         // デバイス番号の自動取得
         if (DeviceNumber == 0 && deviceFinder != null)
         {
-            DeviceNumber = deviceFinder.FindUnusedDeviceNumber(5);
+            DeviceNumber = deviceFinder.FindUnusedDeviceNumber();
         }
         else if (DeviceNumber == 0)
         {
@@ -227,7 +226,7 @@ public class VirtualCdj : IDisposable
         }
 
         // IPアドレス (0x2C-0x2F)
-        if (LocalAddress != null && LocalAddress != IPAddress.None)
+        if (LocalAddress != null && !LocalAddress.Equals(IPAddress.None))
         {
             var ipBytes = LocalAddress.GetAddressBytes();
             Buffer.BlockCopy(ipBytes, 0, packet, 0x2C, 4);
@@ -316,7 +315,7 @@ public class VirtualCdj : IDisposable
         {
             foreach (var device in deviceFinder.CurrentDevices)
             {
-                if (device.IpAddress == null || device.IpAddress.Equals(IPAddress.None))
+                if (device.IpAddress.Equals(IPAddress.None))
                     continue;
 
                 foreach (var ni in interfaces)

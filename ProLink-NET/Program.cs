@@ -8,7 +8,7 @@ Console.WriteLine();
 using var cts = new CancellationTokenSource();
 
 // LifecycleManager で全サービスを統合管理
-await using var manager = new LifecycleManager("ProLink-NET");
+await using var manager = new LifecycleManager();
 
 // === イベントハンドラの設定 ===
 
@@ -69,10 +69,9 @@ manager.VirtualCdj.MixerStatusReceived += (_, status) =>
 // マスター変更イベント
 manager.MasterFinder.MasterChanged += (_, update) =>
 {
-    if (update != null)
-        Console.WriteLine($"[MasterFinder] >> 新しいマスター: {update.DeviceName} #{update.DeviceNumber}");
-    else
-        Console.WriteLine($"[MasterFinder] マスター不明");
+    Console.WriteLine(update != null
+        ? $"[MasterFinder] >> 新しいマスター: {update.DeviceName} #{update.DeviceNumber}"
+        : $"[MasterFinder] マスター不明");
 };
 
 manager.MasterFinder.MasterTempoChanged += (_, tempo) =>
