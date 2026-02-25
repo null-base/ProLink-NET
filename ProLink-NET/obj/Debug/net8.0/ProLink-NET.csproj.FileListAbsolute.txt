@@ -12,3 +12,4 @@ U:\ProLink-NET\ProLink-NET\obj\Debug\net8.0\refint\ProLink-NET.dll
 U:\ProLink-NET\ProLink-NET\obj\Debug\net8.0\ProLink-NET.pdb
 U:\ProLink-NET\ProLink-NET\obj\Debug\net8.0\ProLink-NET.genruntimeconfig.cache
 U:\ProLink-NET\ProLink-NET\obj\Debug\net8.0\ref\ProLink-NET.dll
+U:\ProLink-NET\ProLink-NET\obj\Debug\net8.0\ProLink-NET.sourcelink.json

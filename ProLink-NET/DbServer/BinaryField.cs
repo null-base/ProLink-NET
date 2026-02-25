@@ -1,56 +1,69 @@
-﻿using System.Buffers.Binary;
+﻿using System;
+using System.IO;
 
-namespace ProLink_NET.DbServer;
-
-/// <summary>
-/// バイナリデータフィールド。
-/// beat-link の BinaryField.java に対応。
-/// タグ 0x14 + 4バイト長 + raw bytes。
-/// </summary>
-public sealed class BinaryField : Field
+namespace ProLink_NET.DbServer
 {
-    public override byte Tag => Tags.Binary;
-
-    /// <summary>バイナリデータ</summary>
-    public byte[] Value { get; }
-
-    public BinaryField(byte[] value)
+    /// <summary>
+    /// バイナリデータフィールド。
+    /// </summary>
+    public sealed class BinaryField : Field
     {
-        Value = value ?? Array.Empty<byte>();
-    }
+        public override byte Tag => Tags.Binary;
+        public byte[] Value { get; }
 
-    public override void WriteTo(Stream stream)
-    {
-        WriteTag(stream);
-        Span<byte> lenBuf = stackalloc byte[4];
-        BinaryPrimitives.WriteUInt32BigEndian(lenBuf, (uint)Value.Length);
-        stream.Write(lenBuf);
-        stream.Write(Value);
-    }
+        public BinaryField(byte[] value) { Value = value ?? Array.Empty<byte>(); }
 
-    public override int GetSize() => 4 + 4 + Value.Length; // tag + length + payload
+        public override void WriteTo(Stream stream)
+        {
+            WriteTag(stream);
+            byte[] lenBuf = new byte[4];
+            uint len = (uint)Value.Length;
+            lenBuf[0] = (byte)(len >> 24);
+            lenBuf[1] = (byte)((len >> 16) & 0xFF);
+            lenBuf[2] = (byte)((len >> 8) & 0xFF);
+            lenBuf[3] = (byte)(len & 0xFF);
+            stream.Write(lenBuf, 0, 4);
+            if (Value.Length > 0)
+                stream.Write(Value, 0, Value.Length);
+        }
 
-    internal static BinaryField ReadPayload(Stream stream)
-    {
-        Span<byte> lenBuf = stackalloc byte[4];
-        ReadExact(stream, lenBuf);
-        uint length = BinaryPrimitives.ReadUInt32BigEndian(lenBuf);
+        public override int GetSize() => 4 + 4 + Value.Length;
 
-        byte[] data = new byte[length];
-        if (length > 0)
-            ReadExact(stream, data);
+        internal static BinaryField ReadPayload(Stream stream)
+        {
+            byte[] lenBuf = new byte[4];
+            ReadExact(stream, lenBuf, 0, 4);
+            uint length = (uint)((lenBuf[0] << 24) | (lenBuf[1] << 16) | (lenBuf[2] << 8) | lenBuf[3]);
 
-        return new BinaryField(data);
-    }
+            byte[] data = new byte[length];
+            if (length > 0)
+                ReadExact(stream, data, 0, (int)length);
 
-    public override string ToString() => $"BinaryField({Value.Length} bytes)";
+            return new BinaryField(data);
+        }
 
-    public override bool Equals(object? obj) => obj is BinaryField other && Value.AsSpan().SequenceEqual(other.Value);
-    public override int GetHashCode()
-    {
-        var hash = new HashCode();
-        foreach (byte b in Value) hash.Add(b);
-        return hash.ToHashCode();
+        public override string ToString() => $"BinaryField({Value.Length} bytes)";
+
+        public override bool Equals(object obj)
+        {
+            if (!(obj is BinaryField other)) return false;
+            if (Value.Length != other.Value.Length) return false;
+            for (int i = 0; i < Value.Length; i++)
+            {
+                if (Value[i] != other.Value[i]) return false;
+            }
+            return true;
+        }
+
+        public override int GetHashCode()
+        {
+            unchecked
+            {
+                int hash = 17;
+                foreach (byte b in Value)
+                    hash = hash * 31 + b;
+                return hash;
+            }
+        }
     }
 }
-

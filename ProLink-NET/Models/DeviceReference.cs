@@ -1,36 +1,46 @@
-﻿namespace ProLink_NET.Models;
-
-/// <summary>
-/// ネットワーク上のデバイスへの軽量な参照。
-/// beat-link の DeviceReference に対応。
-/// Dictionary キー等で使用できるよう、値の等価性を実装。
-/// </summary>
-public readonly record struct DeviceReference
+﻿namespace ProLink_NET.Models
 {
-    /// <summary>デバイス番号 (1-6)</summary>
-    public byte DeviceNumber { get; init; }
-
-    /// <summary>デバイス名</summary>
-    public string DeviceName { get; init; }
-
-    public DeviceReference(byte deviceNumber, string deviceName = "")
+    /// <summary>
+    /// ネットワーク上のデバイスへの軽量な参照。
+    /// </summary>
+    public struct DeviceReference
     {
-        DeviceNumber = deviceNumber;
-        DeviceName = deviceName;
-    }
+        public byte DeviceNumber { get; set; }
+        public string DeviceName { get; set; }
 
-    /// <summary>DeviceAnnouncement から DeviceReference を生成する。</summary>
-    public static DeviceReference FromAnnouncement(DeviceAnnouncement announcement)
-    {
-        return new DeviceReference(announcement.DeviceNumber, announcement.DeviceName);
-    }
+        public DeviceReference(byte deviceNumber, string deviceName = "")
+        {
+            DeviceNumber = deviceNumber;
+            DeviceName = deviceName ?? "";
+        }
 
-    /// <summary>DeviceUpdate から DeviceReference を生成する。</summary>
-    public static DeviceReference FromUpdate(DeviceUpdate update)
-    {
-        return new DeviceReference(update.DeviceNumber, update.DeviceName);
-    }
+        public static DeviceReference FromAnnouncement(DeviceAnnouncement announcement)
+        {
+            return new DeviceReference(announcement.DeviceNumber, announcement.DeviceName);
+        }
 
-    public override string ToString() => $"Device#{DeviceNumber} ({DeviceName})";
+        public static DeviceReference FromUpdate(DeviceUpdate update)
+        {
+            return new DeviceReference(update.DeviceNumber, update.DeviceName);
+        }
+
+        public override string ToString() => $"Device#{DeviceNumber} ({DeviceName})";
+
+        public override bool Equals(object obj)
+        {
+            if (!(obj is DeviceReference other)) return false;
+            return DeviceNumber == other.DeviceNumber && DeviceName == other.DeviceName;
+        }
+
+        public override int GetHashCode()
+        {
+            unchecked
+            {
+                return (DeviceNumber.GetHashCode() * 397) ^ (DeviceName != null ? DeviceName.GetHashCode() : 0);
+            }
+        }
+
+        public static bool operator ==(DeviceReference left, DeviceReference right) => left.Equals(right);
+        public static bool operator !=(DeviceReference left, DeviceReference right) => !left.Equals(right);
+    }
 }
-

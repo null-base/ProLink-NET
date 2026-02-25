@@ -1,6 +1,10 @@
-﻿using ProLink_NET.DbServer;
+﻿using System;
+using System.IO;
+using Xunit;
+using ProLink_NET.DbServer;
 
-namespace ProLink_NET.Tests;
+namespace ProLink_NET.Tests
+{
 
 public class MessageTests
 {
@@ -118,4 +122,4 @@ public class MessageTests
         Assert.Contains("2", str);
     }
 }
-
+}

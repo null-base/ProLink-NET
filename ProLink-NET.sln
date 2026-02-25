@@ -5,6 +5,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProLink-NET", "ProLink-NET\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProLink-NET.Tests", "ProLink-NET.Tests\ProLink-NET.Tests.csproj", "{9F834D96-7848-42C4-ACAD-5A3C17BFE423}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProLink-NET.Sample", "ProLink-NET.Sample\ProLink-NET.Sample.csproj", "{B36FE2AA-DE72-45BB-BCE8-2622835B478C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -19,5 +21,9 @@ Global
 		{9F834D96-7848-42C4-ACAD-5A3C17BFE423}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9F834D96-7848-42C4-ACAD-5A3C17BFE423}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9F834D96-7848-42C4-ACAD-5A3C17BFE423}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B36FE2AA-DE72-45BB-BCE8-2622835B478C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B36FE2AA-DE72-45BB-BCE8-2622835B478C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B36FE2AA-DE72-45BB-BCE8-2622835B478C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B36FE2AA-DE72-45BB-BCE8-2622835B478C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
