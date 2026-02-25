@@ -1,6 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
+# 
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProLink-NET", "ProLink-NET\ProLink-NET.csproj", "{EF705342-E99C-4421-A7BC-C25BF49ABE5E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProLink-NET.Tests", "ProLink-NET.Tests\ProLink-NET.Tests.csproj", "{9F834D96-7848-42C4-ACAD-5A3C17BFE423}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -12,5 +15,9 @@ Global
 		{EF705342-E99C-4421-A7BC-C25BF49ABE5E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EF705342-E99C-4421-A7BC-C25BF49ABE5E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EF705342-E99C-4421-A7BC-C25BF49ABE5E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9F834D96-7848-42C4-ACAD-5A3C17BFE423}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9F834D96-7848-42C4-ACAD-5A3C17BFE423}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9F834D96-7848-42C4-ACAD-5A3C17BFE423}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9F834D96-7848-42C4-ACAD-5A3C17BFE423}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

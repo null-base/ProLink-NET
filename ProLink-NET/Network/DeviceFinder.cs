@@ -128,7 +128,7 @@ public class DeviceFinder : IDisposable
         catch (ObjectDisposedException) { }
     }
 
-    private void ProcessPacket(byte[] data, IPEndPoint remoteEndPoint)
+    internal void ProcessPacket(byte[] data, IPEndPoint remoteEndPoint)
     {
         var announcement = DeviceAnnouncement.Parse(data, remoteEndPoint.Address);
         if (announcement == null) return;

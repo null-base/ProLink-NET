@@ -8,5 +8,9 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+        <InternalsVisibleTo Include="ProLink-NET.Tests" />
+    </ItemGroup>
+
 </Project>
 

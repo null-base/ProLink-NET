@@ -1,4 +1,4 @@
-﻿using ProLink_NET.Core;
+﻿﻿using ProLink_NET.Core;
 using ProLink_NET.Models;
 
 Console.WriteLine("=== ProLink-NET: Pioneer Pro DJ Link Bridge ===");
@@ -21,12 +21,12 @@ manager.StateChanged += (_, state) =>
 // デバイス発見イベント
 manager.DeviceFinder.DeviceFound += (_, device) =>
 {
-    Console.WriteLine($"[DeviceFinder] ✅ デバイス発見: {device}");
+    Console.WriteLine($"[DeviceFinder] [+] デバイス発見: {device}");
 };
 
 manager.DeviceFinder.DeviceLost += (_, device) =>
 {
-    Console.WriteLine($"[DeviceFinder] ❌ デバイス消失: {device.DeviceName} #{device.DeviceNumber}");
+    Console.WriteLine($"[DeviceFinder] [-] デバイス消失: {device.DeviceName} #{device.DeviceNumber}");
 };
 
 // ビートイベント
@@ -42,19 +42,19 @@ manager.VirtualCdj.CdjStatusReceived += (_, status) =>
 {
     string state = status.PlayState switch
     {
-        PlayState.Playing => "▶ PLAY ",
-        PlayState.Looping => "🔁 LOOP",
-        PlayState.Cued => "⏸ CUE  ",
-        PlayState.CuePlaying => "▶ CUE▶ ",
-        PlayState.Paused => "⏸ PAUSE",
-        PlayState.Stopped => "⏹ STOP ",
-        PlayState.Searching => "⏩ SEEK ",
-        PlayState.Ended => "⏹ END  ",
-        _ => status.IsPlaying ? "▶ PLAY " : "⏹ STOP "
+        PlayState.Playing => "> PLAY ",
+        PlayState.Looping => "@ LOOP ",
+        PlayState.Cued => "| CUE  ",
+        PlayState.CuePlaying => "> CUE> ",
+        PlayState.Paused => "| PAUSE",
+        PlayState.Stopped => "# STOP ",
+        PlayState.Searching => ">> SEEK",
+        PlayState.Ended => "# END  ",
+        _ => status.IsPlaying ? "> PLAY " : "# STOP "
     };
     string master = status.IsTempoMaster ? " [M]" : "    ";
     string sync = status.IsSynced ? " [S]" : "    ";
-    string onAir = status.IsOnAir ? " 🔊" : "   ";
+    string onAir = status.IsOnAir ? " ON-AIR" : "       ";
     Console.WriteLine($"[CDJ #{status.DeviceNumber}] {state}{master}{sync}{onAir} " +
                       $"BPM:{status.EffectiveTempo:F2} Track:{status.TrackNumber} Beat:{status.BeatWithinBar}/4");
 };
@@ -70,20 +70,20 @@ manager.VirtualCdj.MixerStatusReceived += (_, status) =>
 manager.MasterFinder.MasterChanged += (_, update) =>
 {
     if (update != null)
-        Console.WriteLine($"[MasterFinder] 🎯 新しいマスター: {update.DeviceName} #{update.DeviceNumber}");
+        Console.WriteLine($"[MasterFinder] >> 新しいマスター: {update.DeviceName} #{update.DeviceNumber}");
     else
         Console.WriteLine($"[MasterFinder] マスター不明");
 };
 
 manager.MasterFinder.MasterTempoChanged += (_, tempo) =>
 {
-    Console.WriteLine($"[MasterFinder] 🎵 マスターテンポ: {tempo:F2} BPM");
+    Console.WriteLine($"[MasterFinder] ~ マスターテンポ: {tempo:F2} BPM");
 };
 
 // On-Air 状態変更イベント
 manager.OnAirFinder.OnAirChanged += (_, e) =>
 {
-    string icon = e.IsOnAir ? "🔊 ON-AIR" : "🔇 OFF-AIR";
+    string icon = e.IsOnAir ? "ON-AIR" : "OFF-AIR";
     Console.WriteLine($"[OnAirFinder] Player #{e.DeviceNumber}: {icon}");
 };
 
@@ -110,7 +110,7 @@ try
                       $"MAC: {ProLink_NET.Util.PacketUtil.FormatMacAddress(manager.VirtualCdj.MacAddress)})");
 
     Console.WriteLine();
-    Console.WriteLine("[Success] ✅ Pro DJ Link Bridge is running.");
+    Console.WriteLine("[Success] Pro DJ Link Bridge is running.");
     Console.WriteLine($"[Info] 発見済みデバイス数: {manager.DeviceFinder.CurrentDevices.Count}");
     Console.WriteLine("--------------------------------------------------");
     Console.WriteLine("Press any key to stop the bridge...");
